@@ -14,6 +14,13 @@ router.get("/listar", async (req, res) => {
 router.post("/cadastrar", async (req, res) => {
     try {
         const { nome, cpf, funcao } = req.body
+
+        if (!nome || !cpf || !funcao) {
+            return res.status(400).json({
+                erro: "Todos os campos são obrigatórios"
+            })
+        }
+        
         const resultado = await repo.cadastrar(nome, cpf, funcao)
         res.json(resultado)
     } catch (erro) {
